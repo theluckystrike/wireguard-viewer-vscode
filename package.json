@@ -1,0 +1,317 @@
+{
+  "name": "zovo-wireguard-viewer",
+  "displayName": "WireGuard VPN Config Viewer",
+  "description": "Inspect WireGuard VPN configs in VS Code: Interface and Peer topology, AllowedIPs CIDR overlap checks, masked keys and static security findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#450A0A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/wireguard-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/wireguard-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/wireguard-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "wireguard",
+    "vpn",
+    "cidr",
+    "networking",
+    "security",
+    "conf",
+    "tunnel",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-wireguard.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-wireguard.viewer",
+        "displayName": "WireGuard VPN Config Viewer",
+        "selector": [
+          {
+            "filenamePattern": "wg0.conf"
+          },
+          {
+            "filenamePattern": "*.wg.conf"
+          },
+          {
+            "filenamePattern": "*.wireguard.conf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoWireGuard.openWith",
+        "title": "Open in WireGuard VPN Config Viewer",
+        "category": "WireGuard VPN Config Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoWireGuard.openSample",
+        "title": "Open the Sample WireGuard Config",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.openWalkthrough",
+        "title": "Get Started",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.supportDeveloper",
+        "title": "Support the developer",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.auditSecurity",
+        "title": "Audit WireGuard routing and keys (Pro, 1 free try)",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.diffConfigs",
+        "title": "Compare two WireGuard configs (Pro, 1 free try)",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.exportPeerMap",
+        "title": "Export redacted peer and subnet map (Pro, 1 free try)",
+        "category": "WireGuard VPN Config Viewer"
+      },
+      {
+        "command": "zovoWireGuard.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit WireGuard routing and keys"
+      },
+      {
+        "command": "zovoWireGuard.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two WireGuard configs"
+      },
+      {
+        "command": "zovoWireGuard.zovoPro.exportPeerMap",
+        "title": "Zovo Pro: Export redacted peer and subnet map"
+      },
+      {
+        "command": "zovoWireGuard.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit WireGuard routing and keys"
+      },
+      {
+        "command": "zovoWireGuard.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two WireGuard configs"
+      },
+      {
+        "command": "zovoWireGuard.zovoTitle.exportPeerMap",
+        "title": "Zovo Pro: Export redacted peer and subnet map"
+      },
+      {
+        "command": "zovoWireGuard.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoWireGuard.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoWireGuard.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-wireguard.viewer' && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoWireGuard.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-wireguard.viewer' && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoWireGuard.zovoTitle.exportPeerMap",
+          "when": "activeCustomEditorId == 'zovo-wireguard.viewer' && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoWireGuard.openWith",
+          "when": "resourceFilename =~ /^(wg0\\.conf|.*\\.wg\\.conf|.*\\.wireguard\\.conf)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /^(wg0\\.conf|.*\\.wg\\.conf|.*\\.wireguard\\.conf)$/i && !explorerResourceIsFolder && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(wg0\\.conf|.*\\.wg\\.conf|.*\\.wireguard\\.conf)$/i && !explorerResourceIsFolder && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.exportPeerMap",
+          "when": "resourceFilename =~ /^(wg0\\.conf|.*\\.wg\\.conf|.*\\.wireguard\\.conf)$/i && !explorerResourceIsFolder && config.zovoWireGuard.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoWireGuard.auditSecurity",
+          "when": "config.zovoWireGuard.showProTools"
+        },
+        {
+          "command": "zovoWireGuard.diffConfigs",
+          "when": "config.zovoWireGuard.showProTools"
+        },
+        {
+          "command": "zovoWireGuard.exportPeerMap",
+          "when": "config.zovoWireGuard.showProTools"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoWireGuard.zovoPro.exportPeerMap",
+          "when": "false"
+        },
+        {
+          "command": "zovoWireGuard.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoWireGuard.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoWireGuard.zovoTitle.exportPeerMap",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "WireGuard VPN Config Viewer",
+      "properties": {
+        "zovoWireGuard.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in WireGuard VPN Config Viewer."
+        },
+        "zovoWireGuard.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Interface and peer rows shown on one page."
+        },
+        "zovoWireGuard.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (routing and key audit, config diff and redacted peer map export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoWireGuard.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 WireGuard configs open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoWireGuard.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.wgview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoWireGuard.start",
+        "title": "Get started with WireGuard VPN Config Viewer",
+        "description": "Inspect WireGuard VPN configs in VS Code: Interface and Peer topology, AllowedIPs CIDR overlap checks, masked keys and static security findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a WireGuard config",
+            "description": "Click any wg0.conf, *.wg.conf or *.wireguard.conf file in the Explorer, or run Open in WireGuard VPN Config Viewer.\n[Open the sample WireGuard config](command:zovoWireGuard.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A WireGuard config open in the viewer showing Interface and Peer topology, CIDR overlap checks, masked keys and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoWireGuard.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
